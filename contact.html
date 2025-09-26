@@ -85,6 +85,22 @@
           <label for="referral">How did you hear about us?</label>
           <textarea id="referral" name="referral" rows="4" cols="40" placeholder="Tell us here..."></textarea>
 
+          <!-- Dynamic Inquiry Type -->
+          <label for="inquiry">Choose an inquiry type:</label>
+          <select id="inquiry" name="inquiry">
+            <option value="">-- Please select an option --</option>
+            <option value="phone">Phone Inquiry</option>
+            <option value="email">Email Inquiry</option>
+            <option value="other">Other</option>
+          </select>
+
+          <!-- Dynamic input fields -->
+          <div id="dynamic-inputs">
+            <input type="text" id="phoneBox" placeholder="Enter your phone number" style="display:none;">
+            <input type="email" id="emailBox" placeholder="Enter your email address" style="display:none;">
+            <input type="text" id="otherBox" placeholder="Enter your inquiry details" style="display:none;">
+          </div>
+
           <!-- Random Code Entry -->
           <label for="codeentered">Enter Code:</label>
           <input type="text" id="codeentered" maxlength="8">
