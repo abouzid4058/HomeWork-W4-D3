@@ -1,3 +1,7 @@
+// =========================
+// Random Code Validation
+// =========================
+
 // Variables
 var code = "";
 var str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
@@ -42,11 +46,53 @@ function evaluateCode() {
   }
 }
 
+// =========================
+// Dynamic Input Dropdown
+// =========================
+
+// Get elements
+var inquirySelect = document.getElementById("inquiry");
+var phoneBox = document.getElementById("phoneBox");
+var emailBox = document.getElementById("emailBox");
+var otherBox = document.getElementById("otherBox");
+
+// Hide all input boxes
+function hideAll() {
+  phoneBox.style.display = "none";
+  emailBox.style.display = "none";
+  otherBox.style.display = "none";
+}
+
+// Show relevant input based on selection
+function showInput() {
+  hideAll(); // reset
+  if (inquirySelect.value === "phone") {
+    phoneBox.style.display = "block";
+  } else if (inquirySelect.value === "email") {
+    emailBox.style.display = "block";
+  } else if (inquirySelect.value === "other") {
+    otherBox.style.display = "block";
+  }
+}
+
+// =========================
 // Run when page loads
+// =========================
 window.onload = function() {
+  // Random code
   makeCode();
   disableButton(true);
-};
 
-// Add event listener for typing
-getCode.addEventListener("input", evaluateCode);
+  // Hide extra inputs
+  hideAll();
+
+  // Add listener for inquiry select
+  if (inquirySelect) {
+    inquirySelect.addEventListener("change", showInput);
+  }
+
+  // Add listener for code validation
+  if (getCode) {
+    getCode.addEventListener("input", evaluateCode);
+  }
+};
